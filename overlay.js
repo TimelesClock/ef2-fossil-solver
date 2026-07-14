@@ -34,26 +34,6 @@
     document.head.appendChild(s);
   }
 
-  function makeDraggable(p, handle) {
-    handle.style.cursor = "move";
-    var on = false, sx, sy, ox, oy;
-    handle.addEventListener("mousedown", function (e) {
-      if (e.target.classList && e.target.classList.contains("x")) return; // leave the collapse button clickable
-      var r = p.getBoundingClientRect();
-      p.style.top = r.top + "px"; p.style.left = r.left + "px"; p.style.right = "auto"; p.style.bottom = "auto";
-      on = true; sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top; e.preventDefault();
-    });
-    document.addEventListener("mousemove", function (e) {
-      if (!on) return;
-      p.style.left = Math.max(0, ox + e.clientX - sx) + "px";
-      p.style.top = Math.max(0, oy + e.clientY - sy) + "px";
-    });
-    document.addEventListener("mouseup", function () {
-      if (!on) return; on = false;
-      try { localStorage.setItem("ef_solver_pos", JSON.stringify({ left: p.style.left, top: p.style.top })); } catch (e) {}
-    });
-  }
-
   var panel, body, minimized = false;
   function ensurePanel() {
     if (panel) return;
@@ -71,7 +51,6 @@
     (document.body || document.documentElement).appendChild(panel);
     // restore a dragged position if the user moved it before
     try { var pos = JSON.parse(localStorage.getItem("ef_solver_pos") || "null"); if (pos && pos.left) { panel.style.left = pos.left; panel.style.top = pos.top; panel.style.right = "auto"; panel.style.bottom = "auto"; } } catch (e) {}
-    makeDraggable(panel, hd);
   }
 
   function mapShapeId(shape) {
